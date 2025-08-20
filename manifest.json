@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Real-Time Audio Transcription",
+  "version": "1.0.0",
+  "description": "Capture tab audio and provide real-time transcription in a sidepanel.",
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "sidePanel",
+    "storage"
+  ],
+  "optional_permissions": [],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
